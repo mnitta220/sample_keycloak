@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-//import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from 'react-redux';
+import { login } from '../store/authSlice';
 
 const Login: React.FC = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  //const navigate = useNavigate();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   /*
   const handleLogin = () => {
@@ -15,6 +18,56 @@ const Login: React.FC = () => {
   };
   */
 
+  const handleGetToken = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!username || !password) {
+      setError('ユーザー名とパスワードを入力してください');
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/auth/token", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password,
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log("トークン取得成功:", data);
+        
+        // Reduxにログイン状態を保存
+        dispatch(login());
+        
+        // ホーム画面に遷移
+        navigate("/home");
+      } else {
+        const errorData = await response.json();
+        console.error(
+          "トークン取得失敗:",
+          response.status,
+          response.statusText,
+          errorData
+        );
+        setError('ユーザー名かパスワードが間違っています');
+      }
+    } catch (error) {
+      console.error("エラー:", error);
+    }
+
+    setIsLoading(false);
+  };
+
+  /*
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -46,15 +99,6 @@ const Login: React.FC = () => {
 
       const data = await response.json();
       console.log("レスポンス:", data);
-      /*
-      const response = await fetch("http://localhost:8081/api/backend/hello", {
-        method: "GET",
-        credentials: "include", // Cookieを送信
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-      });
-      */
 
       console.log("レスポンス:", response);
     } catch (error) {
@@ -62,6 +106,7 @@ const Login: React.FC = () => {
     }
     setIsLoading(false);
   };
+  */
 
   return (
     <div style={{
@@ -83,7 +128,7 @@ const Login: React.FC = () => {
           ログイン
         </h2>
         
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleGetToken}>
           <div style={{ marginBottom: '1rem' }}>
             <label htmlFor="username" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>
               ユーザー名

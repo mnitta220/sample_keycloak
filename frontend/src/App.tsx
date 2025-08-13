@@ -22,7 +22,7 @@ function App() {
         <Route 
           path="/" 
           element={
-            <Navigate to="/home" replace />
+            <Navigate to="/login" replace />
           } 
         />
       </Routes>
