@@ -1,0 +1,24 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/sample
+          jwk-set-uri: http://localhost:8080/realms/sample/protocol/openid-connect/certs
+  main:
+    banner-mode: off
+
+keycloak:
+  auth-server-url: http://localhost:8080
+  realm: sample
+  resource: sample_client
+
+# Keycloakサーバーへの接続設定
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web.client: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+
+server:
+  port: 8081
