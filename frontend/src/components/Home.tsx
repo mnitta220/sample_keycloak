@@ -59,19 +59,31 @@ const Home: React.FC = () => {
   };
 
   const handleApi1 = async () => {
-    if (!accessToken) {
-      console.error("トークンが取得されていません。まずトークンを取得してください。");
+    /*
+    // Cookieからアクセストークンを取得
+    const cookies = document.cookie.split(';').reduce((acc, cookie) => {
+      const [key, value] = cookie.trim().split('=');
+      acc[key] = value;
+      return acc;
+    }, {} as { [key: string]: string });
+    
+    const cookieAccessToken = cookies['access_token'];
+    
+    if (!cookieAccessToken) {
+      console.error("Cookieにトークンが保存されていません。まずトークンを取得してください。");
       return;
     }
 
-    //console.log("送信するトークン:", accessToken.substring(0, 50) + "...");
+
+    console.log("送信するトークン:", cookieAccessToken.substring(0, 50) + "...");
+    */
     
     try {
       const response = await fetch("/api/housing/basic", {
         method: "GET",
-        //credentials: "include", // Cookieを送信
+        credentials: "include", // Cookieを送信
         headers: {
-          'Authorization': `Bearer ${accessToken}`,
+          //'Authorization': `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },
       });
@@ -93,19 +105,30 @@ const Home: React.FC = () => {
   };
 
   const handleApi2 = async () => {
-    if (!accessToken) {
-      console.error("トークンが取得されていません。まずトークンを取得してください。");
+    /*
+    // Cookieからアクセストークンを取得
+    const cookies = document.cookie.split(';').reduce((acc, cookie) => {
+      const [key, value] = cookie.trim().split('=');
+      acc[key] = value;
+      return acc;
+    }, {} as { [key: string]: string });
+    
+    const cookieAccessToken = cookies['access_token'];
+    
+    if (!cookieAccessToken) {
+      console.error("Cookieにトークンが保存されていません。まずトークンを取得してください。");
       return;
     }
 
-    //console.log("送信するトークン:", accessToken.substring(0, 50) + "...");
+    console.log("送信するトークン:", cookieAccessToken.substring(0, 50) + "...");
+    */
     
     try {
       const response = await fetch("/api/housing/all/1", {
         method: "GET",
-        //credentials: "include", // Cookieを送信
+        credentials: "include", // Cookieを送信
         headers: {
-          'Authorization': `Bearer ${accessToken}`,
+          //'Authorization': `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },
       });
