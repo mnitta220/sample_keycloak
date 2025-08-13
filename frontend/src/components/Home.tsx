@@ -12,21 +12,16 @@ const Home: React.FC = () => {
 
   const handleGetToken = async () => {
     try {
-      const response = await fetch(
-        "/keycloak/realms/sample/protocol/openid-connect/token",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            grant_type: "password",
-            client_id: "sample_client",
-            username: "basic_user",
-            password: "basic_user",
-          }),
-        }
-      );
+      const response = await fetch("/api/auth/token", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: "basic_user",
+          password: "basic_user",
+        }),
+      });
 
       if (response.ok) {
         const data = await response.json();
@@ -50,10 +45,12 @@ const Home: React.FC = () => {
         setAccessToken(data.access_token);
         //localStorage.setItem("access_token", data.access_token);
       } else {
+        const errorData = await response.json();
         console.error(
           "トークン取得失敗:",
           response.status,
-          response.statusText
+          response.statusText,
+          errorData
         );
       }
     } catch (error) {
