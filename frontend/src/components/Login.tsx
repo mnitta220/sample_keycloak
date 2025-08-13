@@ -11,13 +11,6 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  /*
-  const handleLogin = () => {
-    // ログイン処理（ここでは単純にホーム画面に遷移）
-    navigate("/home");
-  };
-  */
-
   const handleGetToken = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -42,8 +35,8 @@ const Login: React.FC = () => {
       });
 
       if (response.ok) {
-        const data = await response.json();
-        console.log("トークン取得成功:", data);
+        //const data = await response.json();
+        //console.log("トークン取得成功:", data);
         
         // Reduxにログイン状態を保存
         dispatch(login());
@@ -66,47 +59,6 @@ const Login: React.FC = () => {
 
     setIsLoading(false);
   };
-
-  /*
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!username || !password) {
-      setError('ユーザー名とパスワードを入力してください');
-      return;
-    }
-
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch(
-        "http://localhost:8081/api/backend/token",
-        {
-          method: "POST",
-          credentials: 'include', // Cookieを送信
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            grant_type: "password",
-            client_id: "demo-client",
-            username: username,
-            password: password,
-          }),
-        }
-      );
-
-      const data = await response.json();
-      console.log("レスポンス:", data);
-
-      console.log("レスポンス:", response);
-    } catch (error) {
-      console.error("エラー:", error);
-    }
-    setIsLoading(false);
-  };
-  */
 
   return (
     <div style={{

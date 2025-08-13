@@ -39,6 +39,14 @@ public class AuthController {
                 credentials.get("password")
             );
             
+            /*
+            System.out.println("=== トークン取得リクエスト ===");
+            System.out.println("URL: " + tokenUrl);
+            System.out.println("ユーザー名: " + credentials.get("username"));
+            System.out.println("リクエストボディ: " + body);
+            System.out.println("=============================");
+            */
+            
             HttpEntity<String> request = new HttpEntity<>(body, headers);
             
             ResponseEntity<Map<String, Object>> tokenResponse = restTemplate.exchange(
@@ -52,13 +60,15 @@ public class AuthController {
                 Map<String, Object> tokenData = tokenResponse.getBody();
                 
                 // トークン情報をコンソールに出力
-                System.out.println("=== トークン取得成功 ===");
+                //System.out.println("=== トークン取得成功 ===");
                 if (tokenData != null) {
+                    /*
                     System.out.println("アクセストークン: " + tokenData.get("access_token"));
                     System.out.println("リフレッシュトークン: " + tokenData.get("refresh_token"));
                     System.out.println("トークンタイプ: " + tokenData.get("token_type"));
                     System.out.println("有効期限: " + tokenData.get("expires_in") + "秒");
                     System.out.println("スコープ: " + tokenData.get("scope"));
+                    */
                     
                     // Cookieにトークンを設定
                     if (tokenData.get("access_token") != null) {
@@ -86,6 +96,11 @@ public class AuthController {
                 return ResponseEntity.status(tokenResponse.getStatusCode()).body(tokenResponse.getBody());
             }
             
+        } catch (org.springframework.web.client.HttpClientErrorException e) {
+            System.err.println("HTTPエラー: " + e.getStatusCode() + " - " + e.getStatusText());
+            System.err.println("レスポンスボディ: " + e.getResponseBodyAsString());
+            return ResponseEntity.status(e.getStatusCode())
+                .body(Map.of("error", "認証エラー: " + e.getStatusText(), "details", e.getResponseBodyAsString()));
         } catch (Exception e) {
             System.err.println("トークン取得エラー: " + e.getMessage());
             e.printStackTrace();

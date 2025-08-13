@@ -20,7 +20,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestTemplate;
 import jakarta.servlet.http.HttpServletResponse;
@@ -48,7 +47,6 @@ public class SampleController {
     }
 
     @GetMapping("/basic")
-    //@PreAuthorize("hasAnyRole('basic_access', 'staff_access')")
     public ResponseEntity<String> getBasicHousing(HttpServletRequest request, HttpServletResponse response) {
         // トークンチェックとリフレッシュ
         if (!checkAndRefreshTokenIfNeeded(request, response)) {
@@ -62,7 +60,6 @@ public class SampleController {
     }
 
     @GetMapping("/staff")
-    //@PreAuthorize("hasRole('staff_access')")
     public ResponseEntity<String> getStaffHousing(HttpServletRequest request, HttpServletResponse response) {
         // トークンチェックとリフレッシュ
         if (!checkAndRefreshTokenIfNeeded(request, response)) {
@@ -76,7 +73,6 @@ public class SampleController {
     }
 
     @GetMapping("/all/{id}")
-    //@PreAuthorize("hasAnyRole('basic_access', 'staff_access')")
     public ResponseEntity<?> getHousingById(@PathVariable Long id, Authentication authentication, HttpServletRequest request, HttpServletResponse response) {
         // トークンチェックとリフレッシュ
         if (!checkAndRefreshTokenIfNeeded(request, response)) {
@@ -270,6 +266,12 @@ public class SampleController {
         
         if (accessToken == null) {
             System.err.println("アクセストークンが見つかりません");
+            return false;
+        }
+
+        // JWTトークンの有効性をチェック（期限切れチェック）
+        if (isTokenExpiredOrExpiringSoon(accessToken, 0)) {
+            System.err.println("アクセストークンが期限切れです");
             return false;
         }
         
