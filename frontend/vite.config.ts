@@ -6,11 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/keycloak': {
-        target: 'http://localhost:8080',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/keycloak/, ''),
-      },
       '/api': {
         target: 'http://localhost:8081',
         changeOrigin: true,

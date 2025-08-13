@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
-  const [accessToken, setAccessToken] = useState("");
+  //const [accessToken, setAccessToken] = useState("");
 
   const handleLogin = () => {
     // ログイン処理（ここでは単純にホーム画面に遷移）
@@ -42,7 +42,7 @@ const Home: React.FC = () => {
         }
         
         // アクセストークンを保存
-        setAccessToken(data.access_token);
+        //setAccessToken(data.access_token);
         //localStorage.setItem("access_token", data.access_token);
       } else {
         const errorData = await response.json();
@@ -153,14 +153,6 @@ const Home: React.FC = () => {
     <>
       <h1>ホーム画面</h1>
       <div className="card">
-        <div style={{ marginBottom: '20px' }}>
-          <p>トークン状態: {accessToken ? '取得済み' : '未取得'}</p>
-          {accessToken && (
-            <p style={{ fontSize: '12px', color: '#666', wordBreak: 'break-all' }}>
-              トークン: {accessToken.substring(0, 50)}...
-            </p>
-          )}
-        </div>
         <button onClick={handleLogin}>ログイン</button>
         <button onClick={handleGetToken}>トークン取得</button>
         <button onClick={handleApi1}>API1 呼び出し</button>
